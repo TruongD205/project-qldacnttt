@@ -2,7 +2,8 @@
 
 - **Tên đề tài NCKH:** Xây dựng hệ thống truy xuất tri thức ứng dụng AI để hỗ trợ xử lý sự cố trên dây chuyền sản xuất linh kiện ô tô
 - **Nhóm thực hiện:** `nhom07-66httt2` (Học phần Quản Lý Dự Án Công Nghệ Thông Tin - 66HTTT2)
-- **Người phụ trách tài liệu:** Vũ Thị Lê Vy (MSV: `2451160855` - Thành viên / BA)
+- **Người phụ trách tài liệu:** Vũ Thị Lê Vy (MSV: `2451160855` - Thành viên / BA - `vuthilevy2006@gmail.com`)
+- **Phiên bản:** `v1.0` (Scope Baseline — đồng bộ `CR-00`)
 
 ---
 
