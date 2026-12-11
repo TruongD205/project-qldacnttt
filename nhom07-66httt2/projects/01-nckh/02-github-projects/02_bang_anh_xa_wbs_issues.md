@@ -41,4 +41,5 @@
 
 ## 3. Xác Nhận Rà Soát Thành Viên
 
-- **Vũ Thị Lê Vy (`vyvu2006`):** Đã đối chiếu và xác nhận đầy đủ 6 gói công việc WBS phụ trách (`1.1.2` / `#3`, `1.2.1` / `#6`, `1.2.3` / `#8`, `1.3.1` / `#9`, `1.4.2` / `#13`, `1.4.3` / `#14`), kèm `Estimate`, `Start Date`, `Target Date`, `Depends on` và trạng thái cập nhật trên GitHub Project #4 (`#3` chuyển `In Review`).
+- **Vũ Thị Lê Vy (`vyvu2006`):** Đã đối chiếu và xác nhận đầy đủ 6 gói công việc WBS phụ trách (`1.1.2` / `#3`, `1.2.1` / `#6`, `1.2.3` / `#8`, `1.3.1` / `#9`, `1.4.2` / `#13`, `1.4.3` / `#14`), kèm `Estimate`, `Start Date`, `Target Date`, `Depends on` và trạng thái cập nhật trên GitHub Project #4 (`#3` đã hoàn tất `In Review` → `Done`).
+- *(Ghi chú đồng bộ Task 03: Sau khi thực hiện Task 03, giá trị `Estimate`, `Start Date`/`Target Date` và `Assignees` (`#8`, `#9`, `#12`) trên GitHub Project #4 đã được cập nhật đồng bộ theo bảng PERT & cân bằng tải tại `../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md`.)*
