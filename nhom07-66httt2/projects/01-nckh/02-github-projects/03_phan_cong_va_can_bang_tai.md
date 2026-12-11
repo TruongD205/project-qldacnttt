@@ -62,4 +62,33 @@ Nhóm đã thực hành vận hành đầy đủ vòng đời khép kín (`Todo`
 
 ## 3. Báo Cáo Xử Lý Tình Huống Change Request `[CR-01]`
 
-*(Mục này do thành viên phụ trách Change Control — **Bùi Cao Thắng (`buicaothang06`)** bổ sung chi tiết từ Issue [#18](https://github.com/TruongD205/project-qldacnttt/issues/18) ở bước tiếp theo).*
+- **Người thực hiện báo cáo (Change Control):** Bùi Cao Thắng (MSV: `2451160827` - `buicaothang06`)
+- **Issue tham chiếu:** [#18 — `[CR-01] Bổ sung kết nối cảm biến PLC/camera thời gian thực`](https://github.com/TruongD205/project-qldacnttt/issues/18)
+- **Minh chứng xử lý:** [issue_review_sample.png](images/issue_review_sample.png)
+
+### 3.1. Thông tin tổng quan phiếu Change Request `[CR-01]`
+
+| Hạng mục | Nội dung thực tế trên GitHub |
+| :--- | :--- |
+| **Mã CR & Issue** | `CR-01` — Issue [#18](https://github.com/TruongD205/project-qldacnttt/issues/18) |
+| **Ngày đề xuất & xử lý** | `11/12/2026` |
+| **Người đề xuất / Tiếp nhận** | Bùi Cao Thắng (`buicaothang06` — Change Control) |
+| **Mức độ thay đổi** | **Mức 3 — Lớn (Major)** *(theo quy trình tại `05_kiem_soat_thay_doi_pham_vi.md`)* |
+| **Phân loại nhãn (Labels)** | `type:change-request`, `out-of-scope` |
+| **Người phê duyệt (`A` / PM)** | Đặng Nguyên Trường (`TruongD205` — Nhóm trưởng) |
+| **Trạng thái cuối cùng** | **Closed as not planned** — Status trên Project `#4`: `Done` |
+
+### 3.2. Tóm tắt quy trình tiếp nhận & đánh giá tác động
+1. **Nguồn phát sinh & mô tả yêu cầu:**
+   - Phát sinh trong quá trình rà soát kịch bản vận hành dây chuyền sản xuất linh kiện ô tô (dập nguội, CNC, hàn tự động, lắp ráp), đề xuất bổ sung phân hệ kết nối trực tiếp vào mạng điều khiển công nghiệp (OT/PLC/SCADA) để đọc tín hiệu cảm biến thời gian thực và tích hợp luồng video camera giám sát dây chuyền nhằm cảnh báo sự cố tức thời trên giao diện Web.
+2. **Đánh giá tác động (Phạm vi – Tiến độ – Nhân lực & Rủi ro):**
+   - **Phạm vi (Scope & WBS):** Vi phạm trực tiếp mục **2.2. Ngoài phạm vi (Out-of-Scope)** trong `02_tuyen_bo_pham_vi.md` (Khoản 1: *không kết nối thời gian thực vào hệ thống OT/PLC/SCADA/MES/ERP* và Khoản 4: *không xử lý luồng video camera thời gian thực*). Nếu chấp thuận sẽ làm thay đổi kiến trúc lõi của các gói `WBS 1.2.2`, `WBS 1.3.2`, `WBS 1.4.1`.
+   - **Tiến độ (Schedule):** Ước tính phát sinh tối thiểu **3–4 tuần** khảo sát giao thức công nghiệp (OPC-UA/Modbus/MQTT), xây dựng pipeline streaming và Computer Vision; vượt khung thời gian cứng kết thúc `31/01/2027` của học phần và làm trễ đường găng giai đoạn `1.3 – 1.5`.
+   - **Nhân lực, hạ tầng & rủi ro:** Đội ngũ 5 sinh viên kiêm nhiệm không có thiết bị PLC/camera công nghiệp thật và không có kỹ sư OT cố vấn; ngân sách dự án bằng `0` (không đủ hạ tầng GPU/streaming) và tiềm ẩn rủi ro an toàn vận hành OT/an ninh mạng công nghiệp.
+3. **Đề xuất phương án xử lý:**
+   - Khuyến nghị **không bổ sung** tính năng này vào đồ án hiện tại để bảo vệ **Scope Baseline v1.0**; giữ nguyên cơ chế nạp tài liệu và log sự cố ngoại tuyến (`.pdf`, `.docx`, `.xlsx`, `.md`, `.txt`) qua Data Ingestion Pipeline (`WBS-1.3.2`) và ghi nhận ý tưởng vào mục *Hướng phát triển mở rộng (Future Work)* trong báo cáo tổng kết (`WBS-1.5.3`).
+
+### 3.3. Kết quả phê duyệt của Nhóm trưởng (`TruongD205`) & Kết luận kiểm soát
+- **Quyết định của PM (`TruongD205`):** Thống nhất **Từ chối (Rejected)** yêu cầu thay đổi `CR-01` dựa trên 3 nhóm lý do đã nêu (vi phạm `Out-of-Scope`, vượt khung thời gian `31/01/2027` & thiếu thiết bị/ngân sách, bảo vệ Scope Baseline v1.0).
+- **Hành động đóng vòng đời trên GitHub:** Nhóm trưởng đã bình luận quyết định chính thức trên Issue `#18`, gắn bổ sung nhãn `out-of-scope`, đóng Issue theo trạng thái **`Close as not planned`** và cập nhật cột Status trên Project `#4` sang **`Done`**.
+- **Tác động lên bảng cân bằng tải:** Không phát sinh công việc mới vào 16 gói WBS In-Scope (`#1`, `#3`–`#17`), giữ nguyên tổng khối lượng `212.0` giờ công và đảm bảo tiến độ cam kết của cả 5 thành viên.
