@@ -13,7 +13,7 @@
 | Mã WBS | Tên gói công việc | Mã & Link Issue | Milestone | GitHub Username (`R`) | Estimate (h) | Start Date | Target Date | `Depends on` | Trạng thái |
 | :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **1.1.1** | Khởi tạo nhóm, xác định đề tài & mục tiêu SMART | [#1](https://github.com/TruongD205/project-qldacnttt/issues/1) | 1.1 Khởi tạo & Quản lý dự án | `TruongD205` | 8 | 2026-12-05 | 2026-12-07 | Không có | Done |
-| **1.1.2** | Xác định phạm vi dự án (In/Out-of-Scope, Deliverables) | [#3](https://github.com/TruongD205/project-qldacnttt/issues/3) | 1.1 Khởi tạo & Quản lý dự án | `vyvu2006` | 8 | 2026-12-08 | 2026-12-10 | #1 | In Review |
+| **1.1.2** | Xác định phạm vi dự án (In/Out-of-Scope, Deliverables) | [#3](https://github.com/TruongD205/project-qldacnttt/issues/3) | 1.1 Khởi tạo & Quản lý dự án | `vyvu2006` | 8 | 2026-12-08 | 2026-12-10 | #1 | Done |
 | **1.1.3** | Lập WBS, tiến độ (Gantt), phân công RACI & kiểm soát thay đổi | [#4](https://github.com/TruongD205/project-qldacnttt/issues/4) | 1.1 Khởi tạo & Quản lý dự án | `kinnguyen186`, `froggie11`, `buicaothang06` | 12 | 2026-12-10 | 2026-12-14 | #3 | Todo |
 | **1.1.4** | Quản lý rủi ro, họp tiến độ định kỳ & báo cáo tổng kết | [#5](https://github.com/TruongD205/project-qldacnttt/issues/5) | 1.1 Khởi tạo & Quản lý dự án | `TruongD205` | 10 | 2026-12-11 | 2026-12-15 | #4 | Todo |
 | **1.2.1** | Khảo sát quy trình xử lý sự cố dây chuyền linh kiện ô tô & đặc tả SRS | [#6](https://github.com/TruongD205/project-qldacnttt/issues/6) | 1.2 Phân tích nghiệp vụ & Thiết kế hệ thống | `vyvu2006` | 12 | 2026-12-15 | 2026-12-18 | #3 | Todo |
