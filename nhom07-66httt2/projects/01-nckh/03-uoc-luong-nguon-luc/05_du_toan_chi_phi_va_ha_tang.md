@@ -3,42 +3,59 @@
 - **Tên đề tài NCKH:** Xây dựng hệ thống truy xuất tri thức ứng dụng AI để hỗ trợ xử lý sự cố trên dây chuyền sản xuất linh kiện ô tô
 - **Nhóm thực hiện:** `nhom07-66httt2`
 - **Người phụ trách tài liệu:** Bùi Cao Thắng (MSV: `2451160827` - Thành viên / Change Control - `buicaothang06`)
+- **Đơn vị tiền tệ:** Quy đổi nhất quán sang **VNĐ**.
 
 ---
 
-## 1. Đánh Giá Tính Khả Thi Hạ Tầng Tính Toán & Dịch Vụ AI
+## 1. Bảng Ước Lượng Phi Nhân Lực Và Ngân Sách
 
-### 1.1. Phần cứng thực tế của nhóm
+| Nhóm | Hạng mục | Số lượng | Đơn vị | Chi phí/đơn vị | Tổng VNĐ | Phương án thay thế |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| Compute | GPU Colab / Kaggle (dự phòng chạy batch embedding) | 30 | giờ | 0 | 0 | Kaggle T4 GPU (30h/tuần) / chạy trên 4 laptop Dell 32 GB RAM cá nhân |
+| Data | Bộ tài liệu SOP, mã lỗi CNC/PLC công khai & Golden Dataset tự tạo | 0.5 | GB | 0 | 0 | Nguồn tài liệu công khai thay thế / tự biên soạn kịch bản mô phỏng |
+| API | Gemini API (Free-tier LLM & Embedding) | 500,000 | token | 0 | 0 | Embedding mã nguồn mở `BAAI/bge-m3` trên Colab/Kaggle + Ollama (`Llama-3`/`Qwen-2.5`) chạy cục bộ |
+| Tooling | VS Code, Git/GitHub, ChromaDB/FAISS, chạy Demo cục bộ | 1 | tháng | 0 | 0 | GitHub Pages / mô phỏng cục bộ trên localhost |
+| Vận hành | Chi phí điện, Internet & in ấn báo cáo NCKH (dự trù tối đa) | 1 | trọn gói | 200.000 | 200.000 | Nộp bản mềm PDF/Markdown qua GitHub nếu không in cứng |
+| Nhân lực (quy đổi giả định) | Nỗ lực cơ sở toàn nhóm (`Baseline E` từ `02_bang_uoc_luong_pert_wbs.md`) | 226.00 | giờ công | 50.000 | 11.300.000 | Tối ưu tải bằng Resource Smoothing & Pair Work (`03_`) |
+| Dự phòng (Contingency Reserve 15%) | Quỹ dự phòng rủi ro `15%` tổng `E` cho 3 gói `sigma = 2.00` (`#10`, `#12`, `#16`) | 33.90 | giờ công | 50.000 | 1.695.000 | Tách dòng riêng theo chuẩn `10%–20%`, chỉ giải ngân khi phát sinh rủi ro |
+| **Tổng chi phí trực tiếp cần chi** | — | — | — | — | **200.000** | Khả thi 100% với ngân sách sinh viên |
+| **Tổng giá trị dự toán quy đổi** | — | **259.90** | **giờ công** | — | **13.195.000** | Đã bao gồm 15% Contingency Reserve |
+
+---
+
+## 2. Ghi Chú Chi Tiết Phần Cứng & Rủi Ro Hạn Mức Miễn Phí
+
+### 2.1. Phần cứng thực tế của nhóm
 - **Máy của Nhóm trưởng (`TruongD205`):** Dell Latitude 5430 — `12th Gen Intel Core i7-1265U (1.80 GHz)`, `16.0 GB RAM (3200 MT/s)`, `Intel UHD Graphics (128 MB)`, `477 GB SSD`.
-- **Máy của 4 thành viên (`vyvu2006`, `kinnguyen186`, `froggie11`, `buicaothang06`):** Laptop Dell cấu hình mạnh gấp ~2 lần máy PM (CPU hiệu năng cao, `32 GB RAM` / GPU rời tương đương).
-- **Đánh giá:** Hoàn toàn **đủ khả năng** chạy đồng thời môi trường lập trình (VS Code, Python FastAPI, Node.js Frontend, ChromaDB/FAISS cục bộ) mà không cần thuê VPS/Server trả phí.
+- **Máy của 4 thành viên (`vyvu2006`, `kinnguyen186`, `froggie11`, `buicaothang06`):** Laptop Dell cấu hình mạnh gấp ~2 lần máy PM (`32 GB RAM` / GPU rời tương đương).
 
-### 1.2. Dịch vụ AI & Phương án dự phòng hạn mức
-- **Giải pháp chính:** Sử dụng **Gemini API (Free-tier)** cho cả tác vụ sinh vector (`text-embedding`) và mô hình sinh câu trả lời RAG.
-- **Đánh giá rủi ro hạn mức (Rate Limit / Token Quota):** Gói Free-tier của Gemini API có giới hạn số request/phút (RPM). Với quy mô `15–20` tài liệu mẫu và `30–50` câu Golden Dataset, lưu lượng thực tế nằm gọn trong hạn mức miễn phí nếu có cơ chế tách batch & `sleep` ngắn khi lập chỉ mục.
-- **Phương án dự phòng miễn phí:** Nếu chạm ngưỡng quota khi test liên tục, nhóm chuyển sang mô hình Embedding mã nguồn mở nhẹ (`BAAI/bge-m3` hoặc `sentence-transformers` chạy trên **Google Colab / Kaggle** miễn phí) kết hợp LLM chạy cục bộ qua **Ollama** (`Llama-3` / `Qwen-2.5` bản quantized) trên các máy `32 GB RAM` của thành viên.
+### 2.2. Rủi ro hạn mức Gemini API Free-tier & cách xử lý
+- Gói miễn phí Gemini API có giới hạn số request/phút (RPM) và request/ngày (RPD). Với quy mô `15–20` tài liệu và `30–50` câu Golden Dataset, nhóm xử lý bằng cách tách batch & `sleep` ngắn khi lập chỉ mục; nếu chạm ngưỡng quota sẽ chuyển ngay sang phương án thay thế miễn phí (`BAAI/bge-m3` trên Colab/Kaggle + **Ollama** trên 4 máy `32 GB RAM`).
 
----
-
-## 2. Đánh Giá Tính Khả Thi Dữ Liệu NCKH
-
-- **Nguồn dữ liệu:** Tổng hợp hợp pháp từ tài liệu SOP công khai, bảng mã lỗi CNC/PLC/Robot hàn phổ thông và kịch bản sự cố mô phỏng (không sử dụng dữ liệu mật của doanh nghiệp).
-- **Dung lượng & Thời gian xử lý:** Khoảng `15–20+` tài liệu (`~300–500 MB` gồm PDF/DOCX/XLSX/MD) và `30–50` cặp câu hỏi–đáp án chuẩn (Golden Dataset). Với `16.0h` ở gói `1.3.1` (`#9`) và `16.0h` ở gói `1.5.1` (`#15`), khối lượng thu thập và gán nhãn là **hoàn toàn khả thi** trong 5 tuần.
+## 3. Ghi Chú Nguồn Dữ Liệu NCKH
+- Toàn bộ `15–20+` tài liệu SOP, bảng mã lỗi CNC/PLC/Robot hàn và nhật ký sự cố mô phỏng (`~0.5 GB`) đều từ nguồn công khai hợp pháp hoặc tự biên soạn phục vụ học thuật NCKH, không chứa dữ liệu mật doanh nghiệp.
 
 ---
 
-## 3. Bảng Dự Toán Chi Phí & Quỹ Dự Phòng (Budget & Contingency)
+## 4. Trả Lời Câu Hỏi Tự Đánh Giá Nhanh
 
-*(Thực hành lập dự toán chuẩn CNTT: tách bạch **Chi phí trực tiếp thực tế** và **Chi phí nhân công quy đổi giả định** theo đơn giá thực tập sinh/sinh viên NCKH là `50.000 VNĐ / giờ công`.)*
-
-| STT | Hạng mục chi phí | Số lượng / Định mức | Đơn giá | Thành tiền (VNĐ) | Ghi chú |
-| :-: | :--- | :--- | :---: | :---: | :--- |
-| **A** | **Chi phí trực tiếp (Out-of-pocket)** | | | | |
-| 1 | Phần mềm, IDE, GitHub, Vector DB (Chroma/FAISS) | 5 bộ | `0 VNĐ` | **0** | Mã nguồn mở & gói Education/Free |
-| 2 | Gemini API & Cloud (Colab/Kaggle) | Free-tier | `0 VNĐ` | **0** | Đáp ứng đủ quy mô prototype & Golden Dataset |
-| 3 | Chi phí điện/Internet/in ấn tài liệu tham khảo | Trọn gói | `0 – 200.000` | **200.000** | Chi phí sinh hoạt/in báo cáo cuối kỳ (nếu cần) |
-| **B** | **Chi phí nhân công quy đổi giả định (Reference)** | | | | |
-| 4 | Nỗ lực cơ sở toàn nhóm (`Baseline E` từ `02_`) | `226.0` giờ | `50.000 VNĐ/h` | **11.300.000** | Giá trị công sức quy đổi thực hành dự toán |
-| 5 | **Quỹ dự phòng rủi ro (Contingency Reserve — 15%)** | `33.9` giờ | `50.000 VNĐ/h` | **1.695.000** | Dự phòng cho 3 gói `sigma` cao (`1.3.2`, `1.4.1`, `1.5.2`) |
-| | **TỔNG CHI PHÍ TRỰC TIẾP CẦN CHI** | — | — | **200.000 VNĐ** | **Khả thi 100% với ngân sách sinh viên** |
-| | **TỔNG GIÁ TRỊ DỰ TOÁN QUY ĐỔI (A + B)** | **`259.9` giờ** | — | **13.195.000 VNĐ** | Đã bao gồm 15% Contingency Reserve |
+1. **Vì sao không dùng một con số duy nhất để ước lượng công việc không chắc chắn?**
+   - Một con số đơn lẻ dễ mang tính cảm tính, không phản ánh được biên độ rủi ro kỹ thuật. PERT 3 điểm (`O`, `M`, `P`) giúp tính kỳ vọng `E` khách quan và đo độ bất định `sigma` để chủ động cảnh báo sớm các gói dễ trễ hạn.
+2. **`E` khác `M` như thế nào?**
+   - `M` (*Most Likely*) là ước lượng khả dĩ nhất trong điều kiện bình thường, còn `E = (O + 4M + P) / 6` là **giá trị kỳ vọng có trọng số** đã tính cả kịch bản thuận lợi (`O`) lẫn rủi ro (`P`). Nếu `P` kéo dài nhiều hơn `O` (`P - M > M - O`), `E` sẽ lớn hơn `M` để phản ánh rủi ro lệch phải.
+3. **Khi nào dùng Resource Leveling thay vì Resource Smoothing?**
+   - Dùng **Resource Leveling** khi cần dời `Start Date`/`Target Date` hoặc giãn Milestone để triệt tiêu quá tải (khi giữ nguyên ngày sẽ vượt quỹ giờ); dùng **Resource Smoothing** khi mốc thời gian đã chốt cứng và xử lý quá tải bằng cách điều chuyển công việc giữa các thành viên trong giới hạn dự trữ cho phép.
+4. **Tại sao 85% được xem là mức tối ưu nhưng 86% đã thuộc Cận biên?**
+   - Ngưỡng `60%–85%` vẫn chừa lại ~15%–40% biên an toàn để hấp thụ các phát sinh nhỏ (sửa lỗi, trao đổi đột xuất). Từ `> 85%` (`85.1%` trở lên), thành viên gần như không còn đệm trống; chỉ cần một gói trễ nhẹ là lập tức đẩy tải vượt `100%`.
+5. **Một thành viên dư tải có nhất thiết cần được phân thêm công việc không?**
+   - Không nhất thiết mọi trường hợp, chỉ phân thêm **nếu hợp lý** về kỹ năng và vai trò (như PM/QA cần dành quỹ giờ điều phối, duyệt bài và kiểm thử). Tuy nhiên, nếu nhóm đang có người `> 100%` hoặc chênh lệch tải `> 20%` thì nên điều chuyển bớt sang người dư tải để cân bằng.
+6. **SPOF khác Skill Gap ở điểm nào?**
+   - **Skill Gap** là thiếu hụt năng lực của người được giao việc so với độ khó của gói WBS (ví dụ thành viên mức 2 làm gói mức 3–4). **SPOF** (*Single Point of Failure*) là rủi ro phụ thuộc vào duy nhất một người (dù người đó rất giỏi, mức 4–5), nếu họ bận/nghỉ đột xuất thì toàn dự án bị tắc do không có người `Backup`.
+7. **Chuẩn 10%–20% dự phòng là Contingency Reserve hay Management Reserve?**
+   - Là **Contingency Reserve** (dự phòng cho các rủi ro đã nhận diện được trong phạm vi Baseline, như 3 gói `sigma = 2.00 h`), nằm trong tổng kế hoạch dự án (`226.00 + 33.90 = 259.90 h`), khác với *Management Reserve* dùng cho rủi ro chưa biết ngoài Baseline.
+8. **Dòng dự phòng có phải che giấu việc thiếu ước lượng không?**
+   - **Không.** Dòng dự phòng được tách riêng minh bạch (`15% = 33.90 h`) dựa trên nền tảng đã ước lượng chi tiết 100% gói WBS Cấp 3 kèm `Basis of Estimates` và độ bất định `sigma`, không phải cộng đệm cảm tính vào từng gói.
+9. **Hạ tầng miễn phí có rủi ro nào cần ghi?**
+   - Cần ghi rõ giới hạn **Rate Limit (RPM/RPD)** của Gemini API Free-tier (dễ gặp lỗi `429`), giới hạn thời gian phiên/ngắt idle của Google Colab và quota giờ GPU/tuần của Kaggle, kèm phương án thay thế sẵn sàng (`BAAI/bge-m3` + Ollama cục bộ).
+10. **Cách nào chứng minh dữ liệu đã đồng bộ với GitHub Projects?**
+    - Đối chiếu 1-1 mã Issue, `Estimate`, `Start Date`, `Target Date` và `Assignees` giữa bảng PERT/Cân bằng tải với Project view trên GitHub Project `#4`, kèm bình luận ghi rõ lý do điều chỉnh, `E` trước/sau, người phụ trách mới và ngày cập nhật ngay dưới từng Issue thay đổi.
