@@ -3,76 +3,64 @@
 - **Tên đề tài NCKH:** Xây dựng hệ thống truy xuất tri thức ứng dụng AI để hỗ trợ xử lý sự cố trên dây chuyền sản xuất linh kiện ô tô
 - **Nhóm thực hiện:** `nhom07-66httt2`
 - **Người phụ trách tài liệu:** Lê Quang Duy (MSV: `2451160767` - Thành viên / QA - `froggie11`)
-- **Tham chiếu:** `01_co_cau_va_nang_luc_nguon_luc.md` (`60.0h/người`, tổng `300.0h`), `02_bang_uoc_luong_pert_wbs.md` (tổng `E = 226.0h`)
+- **Tham chiếu:** `01_co_cau_va_nang_luc_nguon_luc.md` (`60.00 h/người`, tổng `300.00 h`), `02_bang_uoc_luong_pert_wbs.md` (tổng `E = 226.00 h`), `05_du_toan_chi_phi_va_ha_tang.md`
 
 ---
 
-## 1. Đánh Giá Cân Bằng Tải (Trước Điều Chỉnh)
+## 1. Bảng Demand Trước Cân Bằng
 
-Dựa trên phân công `R` ban đầu từ RACI (Task 01) và giá trị `E` từ bảng PERT (`02_`), ta có bảng sử dụng nguồn lực trước điều chỉnh trong **5 tuần (`05/12/2026` – `09/01/2027`)**:
+| Thành viên | Available Hours | Tổng E được giao | Utilization | Trạng thái |
+| :--- | :---: | :---: | :---: | :--- |
+| Đặng Nguyên Trường (`TruongD205`) | 60.00 | 32.00 | 53.33% | Dư tải |
+| Vũ Thị Lê Vy (`vyvu2006`) | 60.00 | 65.00 | 108.33% | Quá tải |
+| Nguyễn Đình Kiên (`kinnguyen186`) | 60.00 | 52.00 | 86.67% | Cận biên |
+| Lê Quang Duy (`froggie11`) | 60.00 | 26.00 | 43.33% | Dư tải |
+| Bùi Cao Thắng (`buicaothang06`) | 60.00 | 51.00 | 85.00% | Tối ưu |
 
-| Thành viên | `Available Hours` (5 tuần) | Tổng `E` được giao (h) | `Utilization (%)` | Trạng thái phân loại | Phân bổ theo Milestone (1.1 / 1.2 / 1.3 / 1.4 / 1.5) |
-| :--- | :---: | :---: | :---: | :--- | :---: |
-| **Đặng Nguyên Trường** (`TruongD205`) | 60.0 | **32.0** | **53.3%** | Dư tải (`< 60%`) | 20.0 / 0.0 / 0.0 / 0.0 / 12.0 |
-| **Vũ Thị Lê Vy** (`vyvu2006`) | 60.0 | **65.0** | **108.3%** | **Quá tải (`> 100%`)** | 8.0 / 26.0 / 16.0 / 15.0 / 0.0 |
-| **Nguyễn Đình Kiên** (`kinnguyen186`) | 60.0 | **52.0** | **86.7%** | Cận biên (`86%–100%`) | 4.0 / 16.0 / 15.0 / 11.0 / 6.0 |
-| **Lê Quang Duy** (`froggie11`) | 60.0 | **26.0** | **43.3%** | Dư tải (`< 60%`) | 4.0 / 0.0 / 0.0 / 0.0 / 22.0 |
-| **Bùi Cao Thắng** (`buicaothang06`) | 60.0 | **51.0** | **85.0%** | Tối ưu (`60%–85%`) | 4.0 / 0.0 / 15.0 / 25.0 / 6.0 |
-| **Tổng / Chênh lệch Max–Min** | **300.0** | **226.0** | **75.3%** | Chênh lệch: **65.0%** (`108.3% - 43.3%`) | — |
-
-> [!WARNING]
-> **Phát hiện 2 vấn đề nghiêm trọng nếu giữ nguyên phân công ban đầu:**
-> 1. **Vũ Thị Lê Vy (`108.3%`) bị Quá tải**, đặc biệt dồn nặng ở Milestone `1.2` (`26.0h / 12.0h` tuần) và `1.3` (`16.0h`).
-> 2. **Đặng Nguyên Trường (`53.3%`)** và **Lê Quang Duy (`43.3%`)** đang dư tải lớn, dẫn đến chênh lệch tải toàn nhóm lên tới **65.0%**.
+- **Chênh lệch tải trước cân bằng:** `108.33% - 43.33% = 65.00` điểm phần trăm.
+- **Nguyên nhân quá tải & mất cân bằng:** `vyvu2006` gánh 6 gói (`#3`, `#6`, `#8`, `#9`, `#13`, `#14`) dẫn đến quá tải (`108.33%`), `kinnguyen186` ở mức Cận biên (`86.67%`), trong khi `TruongD205` (`53.33%`) và `froggie11` (`43.33%`) dư tải lớn.
 
 ---
 
-## 2. Phân Tích Khoảng Trống Kỹ Năng (Skill Gap) & Điểm Nghẽn Đơn Điểm (SPOF)
+## 2. Tiêu Chí Cân Bằng, Phân Tích Skill Gap & SPOF
 
-### 2.1. Khoảng trống kỹ năng (`Skill Gap`)
-Đối chiếu `Skill Matrix` (`01_`) với các gói WBS:
-- **Bùi Cao Thắng (`mức 2`)** tham gia các gói lập trình cốt lõi (`#10` `1.3.2`, `#11` `1.3.3`, `#12` `1.4.1`, `#13` `1.4.2`, `#14` `1.4.3`, `#16` `1.5.2`) vốn đòi hỏi kỹ năng mức `3–4` → **Rủi ro chậm tiến độ hoặc lỗi code cao** nếu tự làm độc lập.
-- **Lê Quang Duy (`mức 2`)** phụ trách `#15` (`1.5.1` Golden Dataset & đánh giá RAG — đo `Recall@5`), cần hiểu cấu trúc chunking và đầu ra API RAG để thiết kế bộ test sát thực tế.
+### Kiểm soát tiêu chí cân bằng (ngày điều chỉnh: `11/12/2026`)
+- Không còn thành viên có `Utilization > 100%` (tất cả đều về `63.33% – 83.33%`, vùng Tối ưu).
+- Chênh lệch tải tối đa giảm từ `65.00` xuống còn **`20.00` điểm phần trăm** (`83.33% - 63.33%`, đạt ngưỡng `<= 20` điểm phần trăm).
+- Giữ nguyên 100% Acceptance Criteria và không thay đổi Out-of-Scope; đồng bộ khung tiến độ về 5 tuần thực tế (`05/12/2026` – `09/01/2027`), gối đầu `#6` (`13–15/12`) và `#8` (`16–19/12`) bằng Resource Leveling để tránh dồn tải tuần 2 cho Vy.
 
-### 2.2. Điểm nghẽn đơn điểm (`Single Point of Failure — SPOF`)
-1. **Gói `#7` (`1.2.2` Kiến trúc RAG & DB) & `#12` (`1.4.1` Lõi RAG API):** Phụ thuộc chủ yếu vào **Nguyễn Đình Kiên (`kinnguyen186`)**; nếu Kiên bận đột xuất sẽ chặn toàn bộ nhóm `1.3` và `1.4`.
-2. **Gói `#8` (`1.2.3` UI/UX) & `#13`, `#14` (Frontend):** Phụ thuộc chủ yếu vào **Vũ Thị Lê Vy (`vyvu2006`)**.
-
-### 2.3. Biện pháp khắc phục bắt buộc
-- **Cơ chế `Pair Work`:** Ghép **Đặng Nguyên Trường (`mức 4`)** cùng **Kiên (`3`)** & **Thắng (`2`)** ở gói lõi `#12` (`1.4.1`), và ghép **Trường** hỗ trợ **Vy** ở gói `#8` (`1.2.3`).
-- **Phân công `Backup`:** Trường làm người dự phòng kỹ thuật (`Backup`) cho cả Backend/RAG lẫn Frontend; Kiên hỗ trợ kỹ thuật cho Duy khi đánh giá RAG (`#15`).
-
----
-
-## 3. Phương Án Cân Bằng Nguồn Lực (Resource Smoothing & Leveling)
-
-Nhóm thực hiện **3 điều chỉnh phân bổ công việc** (giữ nguyên tổng nỗ lực cơ sở `226.0h`) và **nén lịch trình từ `31/01/2027` về khung thực tế 5 tuần (`05/12/2026` – `09/01/2027`)**:
-
-1. **Điều chuyển gói `#9` (`WBS-1.3.1` Thu thập, chuẩn hóa SOP & mã lỗi — `16.0h`):** Chuyển **Lê Quang Duy (`12.0h`)** làm chính và **Vy (`4.0h`)** rà soát nghiệp vụ *(giảm Vy `-12.0h`, tăng Duy `+12.0h`)*.
-2. **Chia sẻ gói `#8` (`WBS-1.2.3` Thiết kế UI/UX — `12.0h`):** **Đặng Nguyên Trường (`6.0h`)** đồng thiết kế cùng **Vy (`6.0h`)** *(giảm Vy `-6.0h`, tăng Trường `+6.0h`)*.
-3. **Pair Work gói `#12` (`WBS-1.4.1` Lõi RAG API — `22.0h`):** **Đặng Nguyên Trường (`6.0h`)** trực tiếp tham gia code lõi RAG cùng **Kiên (`9.0h`)** và **Thắng (`7.0h`)** *(giảm Kiên `-2.0h`, giảm Thắng `-4.0h` để bù Skill Gap, tăng Trường `+6.0h`)*.
-
-### Bảng so sánh Trước – Sau điều chỉnh
-
-| Thành viên | Quỹ giờ | Trước ĐC (h) | Trước ĐC (`Util %`) | Sau ĐC (h) | Sau ĐC (`Util %`) | Trạng thái mới |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Đặng Nguyên Trường** | 60.0 h | 32.0 h | 53.3% *(Dư tải)* | **44.0 h** | **73.3%** | **Tối ưu (`60%–85%`)** |
-| **Vũ Thị Lê Vy** | 60.0 h | 65.0 h | **108.3%** *(Quá tải)* | **47.0 h** | **78.3%** | **Tối ưu (`60%–85%`)** |
-| **Nguyễn Đình Kiên** | 60.0 h | 52.0 h | 86.7% *(Cận biên)* | **50.0 h** | **83.3%** | **Tối ưu (`60%–85%`)** |
-| **Lê Quang Duy** | 60.0 h | 26.0 h | 43.3% *(Dư tải)* | **38.0 h** | **63.3%** | **Tối ưu (`60%–85%`)** |
-| **Bùi Cao Thắng** | 60.0 h | 51.0 h | 85.0% *(Skill Gap)* | **47.0 h** | **78.3%** | **Tối ưu (`60%–85%`)** |
-| **Tổng / Chênh lệch Max–Min** | **300.0 h** | **226.0 h** | **Chênh lệch: 65.0%** | **226.0 h** | **Chênh lệch: 20.0%** | **Đạt chuẩn `<= 20%`, 0 quá tải** |
+### Phân tích Skill Gap & Single Point of Failure (SPOF)
+- **Skill Gap:**
+  - `buicaothang06` (mức 2) tham gia các gói dev cốt lõi (`#10`, `#11`, `#12`, `#13`, `#14`, `#16`, yêu cầu mức `3–4`).
+  - `froggie11` (mức 2) phụ trách `#15` (Golden Dataset & đo `Recall@5`), cần nắm rõ cấu trúc chunking/API RAG.
+- **SPOF:**
+  - `#7` (`1.2.2` Kiến trúc RAG & DB) và `#12` (`1.4.1` Lõi RAG API) phụ thuộc chủ yếu vào `kinnguyen186`.
+  - `#8` (`1.2.3` UI/UX) và `#13`, `#14` (Frontend) phụ thuộc chủ yếu vào `vyvu2006`.
+- **Biện pháp khắc phục:** Ghép cặp **Pair Work** (`TruongD205` cùng `kinnguyen186` & `buicaothang06` ở `#12`, `TruongD205` cùng `vyvu2006` ở `#8`); bố trí **12.00 giờ** đào tạo/tự học (chi tiết tại Mục 2 tệp `01_`); chỉ định `TruongD205` làm **Backup** cho Backend/RAG & Frontend, `kinnguyen186` hỗ trợ `froggie11` ở `#15`.
 
 ---
 
-## 4. Lịch Trình Đồng Bộ Ngược Lên GitHub Projects (`05/12/2026` – `09/01/2027`)
+## 3. Bảng So Sánh Trước / Sau Cân Bằng Tải
 
-Sau khi cân bằng tải, toàn bộ 16 Issues trên GitHub Project `#4` được cập nhật lại **`Estimate` = `E` (PERT)** và **`Start Date` / `Target Date`** nằm gọn trong 5 tuần thực tế:
+| Thành viên | Utilization trước | Utilization sau | Giờ điều chuyển | Cách xử lý |
+| :--- | :---: | :---: | :---: | :--- |
+| Vũ Thị Lê Vy (`vyvu2006`) | 108.33% | 78.33% | -18.00 giờ | Chuyển 12 giờ gói `#9` sang `froggie11` và chia 6 giờ gói `#8` sang `TruongD205` bằng Resource Smoothing; gối đầu lịch `#6`/`#8` (`13–19/12`) bằng Resource Leveling (ngày ĐC: `11/12/2026`). |
+| Nguyễn Đình Kiên (`kinnguyen186`) | 86.67% | 83.33% | -2.00 giờ | Chia 2 giờ gói `#12` sang `TruongD205` bằng Resource Smoothing + Pair Work (ngày ĐC: `11/12/2026`) để rời vùng Cận biên và xóa SPOF. |
+| Bùi Cao Thắng (`buicaothang06`) | 85.00% | 78.33% | -4.00 giờ | Chia 4 giờ gói `#12` sang `TruongD205` bằng Resource Smoothing + Pair Work (ngày ĐC: `11/12/2026`) nhằm giảm rủi ro Skill Gap. |
+| Đặng Nguyên Trường (`TruongD205`) | 53.33% | 73.33% | +12.00 giờ | Nhận 6 giờ gói `#8` (UI/UX) từ `vyvu2006` và 6 giờ gói `#12` (lõi RAG) từ `kinnguyen186`/`buicaothang06` bằng Resource Smoothing (ngày ĐC: `11/12/2026`). |
+| Lê Quang Duy (`froggie11`) | 43.33% | 63.33% | +12.00 giờ | Nhận vai trò làm chính (12 giờ) gói `#9` (thu thập & chuẩn hóa SOP/mã lỗi) từ `vyvu2006` bằng Resource Smoothing (ngày ĐC: `11/12/2026`). |
 
-| Milestone (WBS Cấp 2) | Khung ngày mới (5 tuần) | Các Issues cập nhật (`Estimate` mới) |
-| :--- | :---: | :--- |
-| **1.1 Khởi tạo & QLDA** | `05/12/2026 – 12/12/2026` | `#1` (`8h`), `#3` (`8h`), `#4` (`12h`), `#5` (`12h`) |
-| **1.2 Phân tích & Thiết kế** | `13/12/2026 – 19/12/2026` | `#6` (`14h`: `13–15/12`), `#7` (`16h`: `16–19/12`), `#8` (`12h`: `16–19/12`) |
-| **1.3 Kho tri thức & Data** | `20/12/2026 – 26/12/2026` | `#9` (`16h`: `20–22/12`), `#10` (`18h`: `22–25/12`), `#11` (`12h`: `24–26/12`) |
-| **1.4 AI RAG & Web App** | `27/12/2026 – 03/01/2027` | `#12` (`22h`: `27–31/12`), `#13` (`16h`: `30/12–02/01`), `#14` (`14h`: `31/12–03/01`) |
-| **1.5 Kiểm thử & Bàn giao** | `04/01/2027 – 09/01/2027` | `#15` (`16h`: `04–06/01`), `#16` (`18h`: `05–08/01`), `#17` (`12h`: `08–09/01`) |
+---
+
+## 4. Đánh Giá Tính Khả Thi Hạ Tầng, Dữ Liệu Và Ngân Sách
+
+1. **Dataset có nguồn tải hợp pháp, giấy phép phù hợp không?**
+   - **Có.** Nhóm dùng 15–20+ tài liệu SOP công khai, bảng mã lỗi CNC/PLC/Robot hàn phổ thông và nhật ký sự cố tự mô phỏng cho mục đích học thuật NCKH, không dùng dữ liệu mật doanh nghiệp *(Minh chứng: Bảng Mục 3 tệp `01_`, Mục 3 tệp `05_`, Issue `#9`)*.
+2. **Số bản ghi đã gán nhãn có phù hợp thời gian không?**
+   - **Phù hợp.** Quy mô `15–20` tài liệu (`E = 16.00 h` tại `#9`) và `30–50` cặp câu hỏi–đáp án Golden Dataset (`E = 16.00 h` tại `#15`) tương ứng ~0.8–1.0h/tài liệu và ~20 phút/câu, nằm gọn trong quỹ giờ sau cân bằng của `froggie11` (`63.33%`) và `vyvu2006` (`78.33%`) *(Minh chứng: Bảng Mục 1 tệp `02_`, Bảng Mục 3 tệp `03_`, Issue `#9`, `#15`)*.
+3. **GPU/VRAM/RAM có đủ cho huấn luyện thử nghiệm không?**
+   - **Đủ.** Hệ thống dùng kiến trúc RAG gọi Gemini API (không fine-tune mô hình lớn cục bộ). 5/5 thành viên có laptop Dell từ `16 GB RAM` (`Core i7-1265U`) đến `32 GB RAM` / GPU rời, chạy tốt FastAPI, React và ChromaDB/FAISS cục bộ; có thêm Google Colab/Kaggle (30h GPU/tuần) dự phòng *(Minh chứng: Bảng Mục 3 tệp `01_`, Mục 2.1 tệp `05_`)*.
+4. **API/Hosting có nằm trong ngân sách không?**
+   - **Có.** IDE, Git/GitHub, Vector DB và Gemini API đều dùng mã nguồn mở / gói Free-tier (`0 VNĐ`); chi phí trực tiếp dự trù tối đa chỉ `200.000 VNĐ` (điện/Internet/in báo cáo) *(Minh chứng: Bảng Mục 1 tệp `05_`)*.
+5. **Nếu hết hạn mức miễn phí, phương án thay thế nào đang sẵn sàng?**
+   - **Đã sẵn sàng phương án 0 VNĐ:** Tách batch + `sleep` khi gọi Gemini API để tránh Rate Limit; nếu vẫn hết quota sẽ chuyển sang Embedding mã nguồn mở `BAAI/bge-m3` trên Google Colab/Kaggle miễn phí kết hợp LLM chạy cục bộ qua **Ollama** (`Llama-3` / `Qwen-2.5` quantized) trên 4 máy `32 GB RAM` *(Minh chứng: Bảng Mục 3 tệp `01_`, Mục 2.2 & Bảng Mục 1 tệp `05_`)*.
