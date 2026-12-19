@@ -22,9 +22,9 @@
 ## Nhóm B - Phương pháp và độ tin cậy
 
 - [x] **C05.** PERT có O <= M <= P, E và sigma đúng công thức.
-  - **Minh chứng / Vị trí đối chiếu:** Bảng Mục 1, 2 & 3 tệp `02_bang_uoc_luong_pert_wbs.md` (16/16 dòng thỏa `O <= M <= P`, giữ 2 chữ số thập phân, có cột $V_i = \sigma^2$, tổng `E = 226.00 h`, $\sum V_i = 26.89$, $\sigma_{\text{tổng}} = \sqrt{\sum V_i} = 5.19\text{ h}$ và bảng khoảng tin cậy Z-score).
+  - **Minh chứng / Vị trí đối chiếu:** Bảng Phần 2, 3 & 4 tệp `02_bang_uoc_luong_pert_wbs.md` (16/16 dòng thỏa `0 < O < M < P`, phân bố lệch phải `M < E < P`, giữ 2 chữ số thập phân, có cột $V_i = \sigma^2$, tổng `E = 226.00 h`, $\sum V_i = 54.44$, $\sigma_{\text{tổng}} = \sqrt{\sum V_i} = 7.38\text{ h}$, bảng khoảng tin cậy và xác suất đường găng $Z$-score).
 - [x] **C06.** Gói sigma lớn được cảnh báo rủi ro.
-  - **Minh chứng / Vị trí đối chiếu:** 3 gói có `sigma = 2.00 h` ($V_i = 4.00$: `1.3.2` / `#10`, `1.4.1` / `#12`, `1.5.2` / `#16`) được gắn cảnh báo tại Bảng Mục 1, cột `Nhận xét rủi ro` ở Bảng Mục 2 và lập riêng Bảng cảnh báo tại Mục 4 tệp `02_`.
+  - **Minh chứng / Vị trí đối chiếu:** 3 gói vượt ngưỡng $\sigma_i \ge 2.00\text{ h}$ và $P_i - O_i \ge 12\text{ h}$ (`1.3.2` / `#10`: $\sigma = 2.67\text{ h}$, `1.4.1` / `#12`: $\sigma = 3.33\text{ h}$, `1.5.2` / `#16`: $\sigma = 2.67\text{ h}$) được gắn cảnh báo `Cao` tại Bảng Phần 2, cột `Nhận xét rủi ro` ở Bảng Phần 3 và lập riêng Bảng danh sách gói rủi ro cao tại Phần 5 tệp `02_`.
 - [x] **C07.** Có Basis of Estimates thực tế.
   - **Minh chứng / Vị trí đối chiếu:** Cột `Basis of Estimates` tại Bảng Mục 1 tệp `02_bang_uoc_luong_pert_wbs.md` (ghi rõ số tài liệu, số parser, số màn hình, số test cases) và quy tắc quy tròn đầu tệp.
 - [x] **C08.** Tính Focus Factor 0.70–0.80 và Contingency Reserve 10%–20%.
@@ -48,7 +48,7 @@
 ## Nhóm D - GitHub và Git
 
 - [x] **C13.** Estimate và ngày trên Project khớp PERT sau cân bằng.
-  - **Minh chứng / Vị trí đối chiếu:** GitHub Project `#4` (`https://github.com/users/TruongD205/projects/4`) cập nhật đồng bộ 16 Issues (`#1`, `#3`–`#17`) theo bảng PERT (`02_`) & lịch 5 tuần, kèm bình luận giải trình trên các Issue thay đổi (`#4`–`#17`). *(Chỉ giữ `[x]` sau khi nhóm hoàn tất comment trên GitHub.)*
+  - **Minh chứng / Vị trí đối chiếu:** GitHub Project `#4` (`https://github.com/users/TruongD205/projects/4`) cập nhật đồng bộ 16 Issues (`#1`, `#3`–`#17`) theo bảng PERT (`02_`) & lịch 5 tuần, kèm bình luận giải trình trên các Issue thay đổi (`#4`–`#17`). _(Chỉ giữ `[x]` sau khi nhóm hoàn tất comment trên GitHub.)_
 - [x] **C14.** 100% thành viên tự cập nhật phần việc và có commit [task03].
   - **Minh chứng / Vị trí đối chiếu:** 5/5 thành viên (`TruongD205`, `kinnguyen186`, `froggie11`, `vyvu2006`, `buicaothang06`) có commit cá nhân mang mã `[task03]` trên nhánh `nhom07-66httt2`.
 - [x] **C15.** Không dùng main, không sửa tệp gốc, không commit tệp rác.
