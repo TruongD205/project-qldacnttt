@@ -55,6 +55,8 @@ gantt
 | **Fast Tracking** | `1.4.2` (`#13`), `1.5.2` (`#16`), `1.5.3` (`#17`) | **-4 ngày** *(từ 42 xuống 38 ngày)* | **Không tăng giờ công (`0 h`), chi phí `0 VNĐ`**: Cho phép `1.4.2` khởi chạy song song từ `1.4.1 SS+0` bằng Mock API Schema; `1.5.2` test module song song từ `1.4.2 SS+2`; `1.5.3` viết trước `README` & slide từ `1.5.2 SS+1`. | Tăng rủi ro **rework Frontend** nếu API Schema của `1.4.1` thay đổi giữa chừng; đường găng mới có thể dịch chuyển sang `1.4.3` (`TF = 1`) hoặc `1.5.1` (`TF = 2`). | **Chọn làm phương án chính (đợt 1)** vì nhóm ngân sách `0 VNĐ` và đã chốt API Spec từ `#7`. |
 | **Crashing** | `1.4.1` (`#12`), `1.5.2` (`#16`), `1.5.3` (`#17`) | **-3 ngày** *(từ 38 xuống 35 ngày)* | **Tăng tải nhân sự dự phòng (`0 VNĐ` tiền mặt)**: Bổ sung `froggie11` (đang có tải thấp nhất `63.33%`) tham gia hỗ trợ viết test/tài liệu API ở `#12` và dồn thêm 6h cho `#16`/`#17` (tải `froggie11` tăng từ `63.33%` lên `73.33%`, vẫn `< 85%` tối ưu). | Cần `1–2h` họp bàn giao ngữ cảnh ban đầu; phải kiểm soát không để tổng giờ vượt `300.00 h` và không làm ai vượt `100%` Capacity; `1.5.1` trở thành nhánh găng song song nếu `#15` không giảm theo. | **Chọn kết hợp (đợt 2)** nếu sau Fast Tracking vẫn còn trễ `> 2 ngày` so với mốc `09/01/2027`. |
 
+- **Xác nhận kiểm soát thay đổi (`buicaothang06`):** Các phương án Fast Tracking và Crashing trên giữ nguyên 100% Scope Baseline, không cắt giảm Acceptance Criteria và không đưa Out-of-Scope vào lịch biểu.
+
 ---
 
 ## 3. Bảng Schedule Baseline Chốt Cuối Cùng (Đồng Bộ GitHub Projects)
